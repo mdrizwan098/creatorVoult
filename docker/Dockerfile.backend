@@ -1,0 +1,29 @@
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+COPY package*.json ./
+COPY packages/shared/package*.json ./packages/shared/
+COPY packages/backend/package*.json ./packages/backend/
+
+RUN npm install
+
+COPY packages/shared ./packages/shared
+COPY packages/backend ./packages/backend
+
+RUN npm run build --workspace=@creatorvault/shared
+RUN npm run build --workspace=@creatorvault/backend
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+
+COPY --from=builder /app/package*.json ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/packages/shared ./packages/shared
+COPY --from=builder /app/packages/backend/dist ./packages/backend/dist
+COPY --from=builder /app/packages/backend/package.json ./packages/backend/package.json
+
+EXPOSE 5000
+
+CMD ["node", "packages/backend/dist/index.js"]
+
