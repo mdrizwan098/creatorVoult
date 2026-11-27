@@ -1,4 +1,4 @@
-# CreatorVault 2.0
+# CreatorVault
 > **Your Identity. Your Content. Your Freedom.**
 
 CreatorVault 2.0 is a production-grade, real-time autonomous decentralized creator ecosystem. It empowers digital creators to own their sovereign identity, connect social channels, client-side encrypt original media, persist content across multi-provider IPFS & Filecoin networks, verify content integrity through autonomous AI sentinels, register immutable proofs on EVM blockchains, and maintain portable audience relationships.
